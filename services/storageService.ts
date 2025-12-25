@@ -11,8 +11,8 @@ const mapNovelFromDB = (dbNovel: any): Novel => ({
   author: dbNovel.author || 'Unknown',
   description: dbNovel.description || '',
   coverImage: dbNovel.cover_url,
-  genre: 'General', 
-  status: dbNovel.status || NovelStatus.DRAFT,
+  genre: dbNovel.genre || 'General', 
+  status: (dbNovel.status ? dbNovel.status.toUpperCase() : NovelStatus.DRAFT) as NovelStatus,
   createdAt: dbNovel.created_at ? new Date(dbNovel.created_at).getTime() : Date.now(),
 });
 

@@ -13,6 +13,7 @@ const Editor: React.FC = () => {
   
   // Content States
   const [title, setTitle] = useState('');
+  const [order, setOrder] = useState(0);
   const [rawContent, setRawContent] = useState(''); // Cột trái
   const [editedContent, setEditedContent] = useState(''); // Cột phải (phần trên)
   const [generatedPrompt, setGeneratedPrompt] = useState(''); // Cột phải (phần dưới)
@@ -31,6 +32,7 @@ const Editor: React.FC = () => {
       if (data) {
         setChapter(data);
         setTitle(data.title);
+        setOrder(data.order);
         setRawContent(data.rawContent);
         setEditedContent(data.editedContent);
         setGeneratedPrompt(data.imagePrompt || '');
@@ -113,6 +115,7 @@ const Editor: React.FC = () => {
     const updated: Chapter = {
       ...chapter,
       title,
+      order,
       rawContent,
       editedContent,
       imagePrompt: generatedPrompt,
@@ -137,6 +140,18 @@ const Editor: React.FC = () => {
             <ArrowLeft size={20} />
           </button>
           <div className="flex-1">
+             {/* Chapter Number Input */}
+            <div className="flex items-center gap-1 mr-2">
+               <span className="text-gray-500 font-medium">Chương</span>
+               <input 
+                 type="number" 
+                 value={order}
+                 onChange={(e) => setOrder(parseInt(e.target.value) || 0)}
+                 className="w-16 text-center font-bold text-gray-800 border-b border-gray-300 focus:border-brand-600 focus:outline-none bg-transparent p-0"
+               />
+               <span className="text-gray-400">:</span>
+            </div>
+            
              {/* Title Input */}
             <input 
               type="text" 
@@ -178,6 +193,20 @@ const Editor: React.FC = () => {
           >
             {isProcessing ? <RefreshCw className="animate-spin" size={18}/> : <Sparkles size={18} />}
             AI Process
+          </button>
+          
+          <button 
+            onClick={async () => {
+              if (!chapter) return;
+              const updated = { ...chapter, title, order, rawContent, editedContent, imagePrompt: generatedPrompt, updatedAt: Date.now() };
+              await storageService.saveChapter(updated);
+              setChapter(updated);
+              setStatusMessage('Đã lưu nháp!');
+              setTimeout(() => setStatusMessage(''), 3000);
+            }}
+            className="flex items-center gap-2 px-4 py-2 bg-white border border-gray-300 text-gray-700 rounded-lg hover:bg-gray-50 font-medium transition-colors"
+          >
+            <Save size={18} /> Save Draft
           </button>
           
           <button 

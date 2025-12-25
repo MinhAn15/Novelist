@@ -3,21 +3,23 @@ from ..config import config
 
 genai.configure(api_key=config.GEMINI_API_KEY)
 
-# Switch to 2.0-flash-lite (Checked availability: Present)
-model = genai.GenerativeModel('gemini-2.0-flash-lite')
+# Switch to generic latest lite model for best stability
+model = genai.GenerativeModel('gemini-flash-lite-latest')
 
 async def translate_text(text: str, target_language: str = "Vietnamese") -> str:
     system_instruction = """Bạn là biên tập viên tiểu thuyết cao cấp. Nhiệm vụ:
 1. Viết lại văn bản convert sang tiếng Việt mượt mà, văn phong phù hợp thể loại (Tiên hiệp/Ngôn tình), bỏ cấu trúc ngữ pháp Trung Quốc.
 2. Giữ nguyên tính cách nhân vật.
-3. Cuối bài viết, hãy tạo một phần riêng có tiêu đề "--- IMAGE PROMPT ---" và viết 2 prompt tiếng Anh mô tả cảnh đắt giá nhất chương đó để dùng cho Midjourney."""
+3. Cuối bài viết, hãy tạo một phần riêng có tiêu đề "--- IMAGE PROMPT ---" và viết 2 prompt tiếng Anh mô tả cảnh đắt giá nhất chương đó để dùng cho Midjourney.
+
+QUAN TRỌNG: CHỈ TRẢ VỀ NỘI DUNG TRUYỆN ĐÃ BIÊN TẬP. KHÔNG ĐƯỢC CÓ LỜI CHÀO HỎI, KHÔNG GIẢI THÍCH, KHÔNG "MỞ BÀI" (Vd: "Tuyệt vời, tôi sẽ...")."""
 
     prompt = f"{system_instruction}\n\nRaw Text (Convert):\n{text}"
     
-    # Simple Retry Logic for 429 (Rate Limit)
+    # Enhanced Retry Logic
     import asyncio
-    retries = 3
-    base_delay = 2 # seconds
+    retries = 5
+    base_delay = 4 # seconds
 
     for attempt in range(retries):
         try:
@@ -33,4 +35,4 @@ async def translate_text(text: str, target_language: str = "Vietnamese") -> str:
                 print(f"Error communicating with Gemini: {e}")
                 return f"Error: {str(e)}"
     
-    return "Error: Failed after retries due to Rate Limiting (429). Please try again later."
+    return "Error: Failed after 5 retries due to Rate Limiting. Try creating a new Cloud Project."

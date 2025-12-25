@@ -22,7 +22,8 @@ class Novel(BaseModel):
     author: Optional[str] = None
     description: Optional[str] = None
     cover_url: Optional[str] = None
-    # Add other fields as per schema if needed
+    status: str = 'draft'
+    genre: str = 'General'
 
 class Chapter(BaseModel):
     id: Optional[str] = None

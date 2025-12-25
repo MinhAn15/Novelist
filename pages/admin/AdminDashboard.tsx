@@ -2,7 +2,7 @@ import React, { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { storageService } from '../../services/storageService';
 import { Novel, NovelStatus } from '../../types';
-import { Plus, Edit2, Trash2 } from 'lucide-react';
+import { Plus, Edit2, Trash2, Send } from 'lucide-react';
 
 const AdminDashboard: React.FC = () => {
   const [novels, setNovels] = useState<Novel[]>([]);
@@ -85,6 +85,18 @@ const AdminDashboard: React.FC = () => {
                   <Link to={`/admin/novel/${novel.id}`} className="text-brand-600 hover:text-brand-900 inline-flex items-center gap-1 mr-4">
                     <Edit2 size={16} /> Manage
                   </Link>
+                  {novel.status === NovelStatus.DRAFT && (
+                    <button 
+                        onClick={async () => {
+                            const updated = { ...novel, status: NovelStatus.PUBLISHED };
+                            await storageService.saveNovel(updated);
+                            setNovels(novels.map(n => n.id === novel.id ? updated : n));
+                        }}
+                        className="text-green-600 hover:text-green-900 inline-flex items-center gap-1"
+                    >
+                        <Send size={16} /> Publish
+                    </button>
+                  )}
                 </td>
               </tr>
             ))}
