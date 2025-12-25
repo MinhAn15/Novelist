@@ -1,0 +1,9 @@
+--- DEBUG: Testing DB Insert ---
+1. Fetching Novels...
+   Using Novel: HT (ID: 38c8f047-4d8a-420d-a69a-89c535166481)
+2. Attempting to insert chapter via db_service: {'novel_id': '38c8f047-4d8a-420d-a69a-89c535166481', 'title': 'Debug Chapter', 'chapter_number': 999, 'content': 'Debug Content', 'status': 'draft'}
+DEBUG: Saving chapter data: {'novel_id': '38c8f047-4d8a-420d-a69a-89c535166481', 'title': 'Debug Chapter', 'chapter_number': 999, 'content': 'Debug Content', 'status': 'draft'}
+DEBUG: Supabase Response: data=[{'id': '998165bd-4170-47ea-8fb5-a13a272776a8', 'novel_id': '38c8f047-4d8a-420d-a69a-89c535166481', 'title': 'Debug Chapter', 'content': 'Debug Content', 'translated_content': None, 'chapter_number': 999, 'status': 'draft', 'created_at': '2025-12-25T11:46:23.611856+00:00', 'updated_at': '2025-12-25T11:46:23.611856+00:00'}] count=None
+
+SUCCESS! Insert worked.
+Returned Data: {'id': '998165bd-4170-47ea-8fb5-a13a272776a8', 'novel_id': '38c8f047-4d8a-420d-a69a-89c535166481', 'title': 'Debug Chapter', 'content': 'Debug Content', 'translated_content': None, 'chapter_number': 999, 'status': 'draft', 'created_at': '2025-12-25T11:46:23.611856+00:00', 'updated_at': '2025-12-25T11:46:23.611856+00:00'}

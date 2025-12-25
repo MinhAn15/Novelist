@@ -1,0 +1,5 @@
+{
+  "name": "AI Novelist Studio",
+  "description": "A comprehensive system for converting, editing with AI (Gemini), and publishing novels. Features an Admin Dashboard for content management and a Public Reader for consumption.",
+  "requestFramePermissions": []
+}
